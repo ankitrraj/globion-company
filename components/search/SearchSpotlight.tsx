@@ -18,9 +18,7 @@ function buildItems(): Item[] {
       href: p.url ?? "#products",
       color: heat[(i + 1) % 5],
     })),
-    ...team
-      .filter((m) => m.href)
-      .map((m) => ({ group: "People", title: m.name, meta: m.role, href: m.href!, color: heat[3] })),
+    ...team.map((m) => ({ group: "People", title: m.name, meta: m.role, href: "/company/founders", color: heat[3] })),
     { group: "Connect", title: "Email support", meta: site.email, href: `mailto:${site.email}`, color: gradient[3] },
     ...(x ? [{ group: "Connect", title: "Globion on X", meta: x.href.replace(/^https?:\/\//, ""), href: x.href, color: "#e8e2d8" }] : []),
   ];
@@ -78,8 +76,11 @@ export function SearchSpotlight({ open, onClose }: { open: boolean; onClose: () 
         if (it.href.startsWith("mailto:")) window.location.href = it.href;
         else window.open(it.href, "_blank", "noopener");
       } else {
+        // "#id" scrolls when the section is on this page; otherwise go to the home page (or the given path).
+        const el = it.href.startsWith("#") ? document.querySelector(it.href) : null;
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        setTimeout(() => document.querySelector(it.href)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), 0);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), 0);
+        else window.location.href = it.href.startsWith("#") ? `/${it.href}` : it.href;
       }
     },
     [list, onClose],

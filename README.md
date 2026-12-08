@@ -17,7 +17,7 @@ pnpm start      # serve the build
 | Products (tiles, search, footer) | `content/products.ts` |
 | Colours, fonts, layout styles | `app/globals.css`, `lib/palette.ts` |
 
-A social icon appears in the footer only once its `href` is filled in. Team photos go in `team[].image`.
+A social icon appears in the footer only once its `href` is filled in. Founder photos live in `public/team` (4:5 cut-out on the shared studio backdrop, 960x1200) and are listed in `team[]`.
 
 ## Deploy (Vercel)
 

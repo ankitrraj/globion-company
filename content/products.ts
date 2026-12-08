@@ -10,9 +10,9 @@ export type Product = {
 };
 
 export const products: Product[] = [
-  { slug: "englishpersonai", name: "EnglishPersonAI", line: "Practise spoken English with an AI partner.", status: "live" },
-  { slug: "aicampz", name: "AICampz", line: "AI-led learning camps and courses.", status: "live" },
-  { slug: "lexabook", name: "LexaBook", line: "Read, write and study with AI.", status: "beta" },
+  { slug: "englishpersonai", name: "EnglishPersonAI", line: "Practise spoken English with an AI partner.", status: "live", url: "https://englishpersonai.com" },
+  { slug: "aicampz", name: "AICampz", line: "AI-led learning camps and courses.", status: "live", url: "https://aicampz.com" },
+  { slug: "lexabook", name: "LexaBook", line: "Read, write and study with AI.", status: "beta", url: "https://lexabook.me" },
   { slug: "ar-mail", name: "AR Mail", line: "Email that drafts and sorts itself.", status: "soon" },
 ];
 

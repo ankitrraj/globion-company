@@ -24,7 +24,9 @@
 | `ContactForm` | client | | Server Action, honeypot, states |
 | `Skeleton` | server | `variant: "tile" \| "hero" \| "text"` | dithered/flat brand placeholders |
 | `AnimatedTooltip` | client | `items: {id, name, designation, image}[]` | Aceternity UI, saved as-is in `components/ui/animated-tooltip.tsx` (uses `motion`). Team row under the hero. Needs real team names, roles, photos. |
-| `TeamRow` | server | `members` | wraps AnimatedTooltip with a short caption, sits directly under the hero |
+| `Hero` + `HeroShowcase` | server + client | reads `heroSlides` | light hero: centred headline in Wix Madefor Display, pill CTA, then a product carousel (1.3s, keeps running on hover; stops only for the pause button, a hidden tab or reduced motion). The glow behind takes each slide's `glow` colours. Replaces the ink hero with the heatmap band |
+| `FooterNav` | server | reads `footerNav` + products | ink block flush above the footer: logo left, native `<details name>` accordion right (Policies, Consultancy, Products, Company) |
+| `/company/founders` page | server | reads `team` | portrait left, role / name / link / bio right between two rules; grayscale photo multiplied onto an amber plate. Not on the home page |
 | `Reveal` | client | `delay?`, `y?` | Motion `m.div`, whileInView, once |
 
 ## 2. Page skeleton (landing, desktop 1280)

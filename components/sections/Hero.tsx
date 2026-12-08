@@ -1,23 +1,19 @@
 import { Nav } from "@/components/layout/Nav";
-import { PixelHeatmap } from "@/components/visual/PixelHeatmap";
-import { seedOf } from "@/lib/palette";
+import { HeroShowcase } from "@/components/sections/HeroShowcase";
+import { products } from "@/content/products";
 import { site } from "@/content/site";
 
 export function Hero() {
   return (
-    <header className="hero">
-      <Nav />
-      <div className="hcopy">
+    <header className="lhero">
+      <div className="hero"><Nav /></div>
+      <div className="lcopy">
         <h1>{site.tagline}</h1>
         <p>{site.description}</p>
-        <div className="ctas">
-          <a className="btn p" href="#products">Explore products</a>
-          <a className="btn" href={`mailto:${site.email}`}>Talk to us</a>
-        </div>
+        <a className="pill" href="#products">Explore products</a>
+        <small>{products.map((p) => p.name).join(" · ")}</small>
       </div>
-      <div className="hband">
-        <PixelHeatmap seed={seedOf("globion")} cell={16} />
-      </div>
+      <HeroShowcase />
     </header>
   );
 }

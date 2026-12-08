@@ -107,7 +107,8 @@ Sections: hero (product heatmap + name + CTA to app), 3 to 6 features, how it wo
 - [ ] Any real, publishable numbers (users, uptime, countries)
 - [x] Contact email: support@globion.co
 - [x] X: https://x.com/ANKIT___R
-- [ ] Team names, roles, photos (for the AnimatedTooltip team row)
+- [x] Logo: `public/brand` (original JPEG plus transparent dark and light PNGs made from it; an SVG would be sharper)
+- [x] Founders: Ankit Rajoria (Founder & CTO), Rohit Choudhary (Co-founder & CEO), photos in `public/team`
 - [ ] Other social profile URLs (LinkedIn, Discord, GitHub, Instagram, X, YouTube), company address (for footer and JSON-LD)
 
 ## 9. Milestones

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { HeatGradient } from "@/components/visual/HeatGradient";
 import { SocialIcons } from "@/components/layout/SocialIcons";
 import { products } from "@/content/products";
@@ -14,7 +15,7 @@ export function Footer() {
         </div>
         <div>
           <b>Products</b>
-          <ul>{products.map((p) => <li key={p.slug}><a href={`#${p.slug}`}>{p.name}</a></li>)}</ul>
+          <ul>{products.map((p) => <li key={p.slug}>{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.name}</a> : <a href={`/#${p.slug}`}>{p.name}</a>}</li>)}</ul>
         </div>
         <div>
           <b>Contact</b>
@@ -23,7 +24,9 @@ export function Footer() {
       </div>
       <div className="fbot">
         <SocialIcons />
-        <div className="word" aria-hidden="true">globion<small>technologies</small></div>
+        <div className="word" aria-hidden="true">
+          <Image src="/brand/globion-logo.png" alt="" width={3109} height={648} sizes="(max-width: 600px) 90vw, 70vw" />
+          <small>technologies</small></div>
       </div>
       <div className="legal"><span>© {new Date().getFullYear()} {site.name}</span><span>{site.url.replace("https://", "")}</span></div>
     </footer>

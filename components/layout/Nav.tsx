@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import { GooeyInput } from "@/components/ui/gooey-input";
 import { SearchSpotlight } from "@/components/search/SearchSpotlight";
 
@@ -22,9 +23,11 @@ export function Nav() {
 
   return (
     <div className="hnav">
-      <a href="/" className="logo" aria-label="Globion home">globion</a>
+      <a href="/" className="logo" aria-label="Globion home">
+        <Image src="/brand/globion-logo-light.png" alt="Globion" width={3109} height={648} sizes="160px" priority />
+      </a>
       <nav aria-label="Main">
-        <a href="#products" className="navlink">Products</a>
+        <a href="/#products" className="navlink">Products</a>
         <div role="search">
           <GooeyInput placeholder="Search..." onOpenChange={(o) => o && setOpen(true)} />
         </div>
