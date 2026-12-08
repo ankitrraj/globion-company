@@ -38,6 +38,21 @@ export const team: { name: string; role: string; bio?: string; href?: string; hr
   },
 ];
 
+/** Shown under the founders on /company/founders, one section per group. A card with an empty name shows the role only. */
+export const leadership: { title: string; people: typeof team }[] = [
+  {
+    title: "Operations and Marketing",
+    people: [
+      {
+        name: "", // TODO: add the name
+        role: "Head of Operations and Marketing",
+        bio: "Leads Globion's day-to-day operations and its marketing across all products.",
+        image: "/team/operations-marketing-head-studio.jpg",
+      },
+    ],
+  },
+];
+
 /** Accordion above the footer. A link without an href shows as plain text with a "Soon" tag. */
 export const footerNav: { title: string; note?: string; links: { label: string; href?: string }[] }[] = [
   {
