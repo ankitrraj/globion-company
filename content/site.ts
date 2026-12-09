@@ -8,6 +8,9 @@ export const site = {
   description:
     "Globion builds AI-native products like EnglishPersonAI, AICampz, LexaBook and AR Mail on one platform, made to serve thousands of people at once.",
   email: "support@globion.co",
+  /** Cal.com booking link, "username/event-slug" (from cal.com/username/event-slug).
+   *  Empty → "Book a call" falls back to email. */
+  cal: "ankit-rajoria-tzefz9/consultancy",
 };
 
 /** Social profiles. An icon only shows in the footer once its href is filled in. */
@@ -62,7 +65,10 @@ export const footerNav: { title: string; note?: string; links: { label: string; 
   {
     title: "Consultancy",
     note: "Need AI built into your own product? Tell us what you are working on.",
-    links: [{ label: "Start a project", href: `mailto:${site.email}?subject=Consultancy` }],
+    links: [
+      { label: "Plans and pricing", href: "/consultancy" },
+      { label: "Book a call", href: "/consultancy#pricing" },
+    ],
   },
   { title: "Products", links: [] }, // filled from content/products.ts
   {
@@ -104,5 +110,93 @@ export const heroSlides: { name: string; src: string; alt: string; href?: string
     alt: "The AICampz logo on an indigo gradient.",
     href: "https://aicampz.com",
     glow: ["#3247ff", "#ff8ad8"],
+  },
+];
+
+/** Consultancy page pricing. `featured` gets the orange card. */
+export const plans: { name: string; blurb: string; featured?: boolean; badge?: string; lead?: string; features: { text: string; tag?: string }[] }[] = [
+  {
+    name: "One Pager",
+    blurb: "A high-converting landing page, designed and built end-to-end.",
+    features: [
+      { text: "Single high-converting landing page" },
+      { text: "Custom design + React / Next / Tailwind build" },
+      { text: "2 revision rounds" },
+      { text: "Delivered in 1–2 weeks" },
+      { text: "SEO, hosting & deployment handled" },
+      { text: "24-hour support on a private channel" },
+      { text: "Add-on: Extra pages available" },
+    ],
+  },
+  {
+    name: "Company Site",
+    blurb: "A complete multi-page site that makes you look like a category leader.",
+    featured: true,
+    badge: "Most popular",
+    lead: "Everything in One Pager, plus",
+    features: [
+      { text: "Multiple pages", tag: "3–5 pages" },
+      { text: "CMS integration + blog template" },
+      { text: "3 revision rounds" },
+      { text: "Delivered in 3–4 weeks" },
+      { text: "Add-on: Extra pages available" },
+    ],
+  },
+];
+
+/** Top-nav mega menus. Each menu: columns of { label, items }, plus an optional strip at the bottom.
+ *  Products are filled from content/products.ts in the Nav. */
+export type MenuItem = { title: string; text: string; href: string };
+export type NavMenu = { label: string; groups: { label: string; cols?: number; items: MenuItem[] }[]; foot?: { title: string; text: string; href: string } };
+
+export const navMenus: NavMenu[] = [
+  {
+    label: "Products",
+    groups: [], // filled from content/products.ts
+    foot: { title: "All products", text: "See everything we have built on the Globion platform.", href: "/#products" },
+  },
+  {
+    label: "Solutions",
+    groups: [
+      {
+        label: "Websites",
+        items: [
+          { title: "Landing pages", text: "One high-converting page, designed and built end-to-end.", href: "/solutions/landing-pages" },
+          { title: "Company sites", text: "Multi-page sites with a CMS and blog.", href: "/consultancy#pricing" },
+        ],
+      },
+      {
+        label: "Applications",
+        items: [
+          { title: "Web apps", text: "Dashboards, portals and SaaS products.", href: "/consultancy" },
+          { title: "Mobile apps", text: "iOS and Android apps for your business.", href: "/consultancy" },
+        ],
+      },
+      {
+        label: "AI",
+        items: [
+          { title: "AI assistants", text: "Chat and voice agents that know your business.", href: "/consultancy" },
+          { title: "Automation", text: "Workflows that take repetitive work off your team.", href: "/consultancy" },
+        ],
+      },
+    ],
+    foot: { title: "Consultancy", text: "Tell us what you need built and get a fixed quote.", href: "/consultancy" },
+  },
+  {
+    label: "Company",
+    groups: [
+      {
+        label: "Company",
+        items: [
+          { title: "Founders", text: "The people building Globion.", href: "/company/founders" },
+          { title: "Contact", text: `Write to us at ${site.email}.`, href: `mailto:${site.email}` },
+        ],
+      },
+      {
+        label: "Follow",
+        cols: 2,
+        items: socials.filter((s) => s.href).map((s) => ({ title: s.name, text: `Globion on ${s.name}.`, href: s.href })),
+      },
+    ],
   },
 ];
