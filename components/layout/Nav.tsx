@@ -31,6 +31,8 @@ const external = (href: string) => /^https?:/.test(href);
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
+  const [sheet, setSheet] = useState(false); // mobile menu
+
   const close = useCallback(() => setOpen(false), []);
   const hoverTimer = useRef<number | undefined>(undefined);
 
@@ -40,11 +42,19 @@ export function Nav() {
         e.preventDefault();
         setOpen((o) => !o);
       }
-      if (e.key === "Escape") setMenu(null);
+      if (e.key === "Escape") { setMenu(null); setSheet(false); }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, []);
+
+  // Lock page scroll while the mobile menu is open.
+  useEffect(() => {
+    if (!sheet) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, [sheet]);
 
   // Small delay on hover so sweeping the pointer across the bar does not flash every panel.
   const hover = (label: string | null) => {
@@ -82,7 +92,52 @@ export function Nav() {
         </div>
         <span className="nsep" aria-hidden="true" />
         <BookCall className="ncta" />
+        <button type="button" className="nburger" aria-expanded={sheet} aria-controls="nav-sheet" aria-label={sheet ? "Close menu" : "Open menu"} onClick={() => setSheet((v) => !v)}>
+          <span /><span />
+        </button>
       </div>
+
+      {sheet && (
+        <div id="nav-sheet" className="nsheet" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="nstop">
+            <a href="/" className="logo" aria-label="Globion home" onClick={() => setSheet(false)}>
+              <Image src="/brand/globion-logo.png" alt="Globion" width={3109} height={648} sizes="160px" />
+            </a>
+            <div className="nr">
+              <BookCall className="ncta" />
+              <button type="button" className="nburger" aria-expanded="true" aria-label="Close menu" onClick={() => setSheet(false)}>
+                <span /><span />
+              </button>
+            </div>
+          </div>
+          <button type="button" className="nsearch" onClick={() => { setSheet(false); setOpen(true); }}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            Search
+          </button>
+          {menus.map((m) => (
+            <details key={m.label} name="nsheet">
+              <summary>
+                {m.label}
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </summary>
+              {m.groups.map((g) => (
+                <div key={g.label} className="nsg">
+                  <p>{g.label}</p>
+                  <ul>
+                    {g.items.map((it) => (
+                      <li key={it.title}>
+                        <a href={it.href} {...(external(it.href) ? { target: "_blank", rel: "noopener" } : {})} onClick={() => setSheet(false)}>{it.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              {m.foot && <a className="nsfoot" href={m.foot.href} onClick={() => setSheet(false)}>{m.foot.title} →</a>}
+            </details>
+          ))}
+          <a className="nslink" href="/consultancy#pricing" onClick={() => setSheet(false)}>Pricing</a>
+        </div>
+      )}
 
       {current && (
         <div id="nav-panel" className="mega" onPointerEnter={() => window.clearTimeout(hoverTimer.current)}>
