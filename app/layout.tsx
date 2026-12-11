@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, Wix_Madefor_Display } from "next/font/google";
+import { Archivo, DM_Sans, IBM_Plex_Mono, Wix_Madefor_Display } from "next/font/google";
 import { site, socials, team } from "@/content/site";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 const heroSans = Wix_Madefor_Display({ subsets: ["latin"], variable: "--font-hero", display: "swap" });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm", display: "swap" });
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: "500", variable: "--font-plex-mono", display: "swap" });
 
 const title = `${site.name} — ${site.tagline.replace(/\.$/, "")}`;
@@ -46,7 +47,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${plexMono.variable} ${heroSans.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${plexMono.variable} ${heroSans.variable} ${dmSans.variable}`}>
       <body>
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
