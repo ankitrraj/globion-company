@@ -162,14 +162,14 @@ export const navMenus: NavMenu[] = [
         label: "Websites",
         items: [
           { title: "Landing pages", text: "One high-converting page, designed and built end-to-end.", href: "/solutions/landing-pages" },
-          { title: "Company sites", text: "Multi-page sites with a CMS and blog.", href: "/consultancy#pricing" },
+          { title: "Company sites", text: "Multi-page sites with a CMS and blog.", href: "/solutions/company-sites" },
         ],
       },
       {
         label: "Applications",
         items: [
           { title: "Web apps", text: "Dashboards, portals and SaaS products.", href: "/consultancy" },
-          { title: "Mobile apps", text: "iOS and Android apps for your business.", href: "/consultancy" },
+          { title: "Mobile apps", text: "iOS and Android apps for your business.", href: "/solutions/mobile-apps" },
         ],
       },
       {
