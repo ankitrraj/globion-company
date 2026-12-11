@@ -84,6 +84,31 @@ p { margin: 0; }
 .mfoot strong { font-size: 18px; font-weight: 600; }
 .mfoot span { font-size: 16px; color: #5f5f5f; }
 .mfoot:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+/* Mobile: logo, "Book a call" and a two-line menu button; the button opens a full-height sheet with every link */
+.nburger { display: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; color: #000; }
+.nburger span { position: absolute; left: 11px; right: 11px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.2s, top 0.2s; }
+.nburger span:first-child { top: 17px; }
+.nburger span:last-child { top: 25px; }
+.nburger[aria-expanded="true"] span:first-child { top: 21px; transform: rotate(45deg); }
+.nburger[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
+.nsheet { position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: #fff; padding: 0 20px 40px; font-family: var(--font-hero), "Helvetica Neue", Helvetica, Arial, sans-serif; color: #000; animation: mega 0.16s ease-out; }
+.nstop { display: flex; align-items: center; justify-content: space-between; min-height: 76px; margin: 0 -4px 12px; }
+.nstop .logo img { height: 34px; }
+.nstop .nr { display: flex; align-items: center; gap: 6px; }
+@media (min-width: 901px) { .nsheet { display: none; } }
+.nsearch { display: flex; align-items: center; gap: 10px; width: 100%; height: 48px; margin-bottom: 8px; padding: 0 16px; border: 1px solid #000; border-radius: 999px; background: #fff; font: inherit; font-size: 16px; color: #000; cursor: pointer; }
+.nsearch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.nsheet details { border-bottom: 1px solid #e3e3e3; }
+.nsheet summary { display: flex; justify-content: space-between; align-items: center; min-height: 60px; font-size: 20px; font-weight: 500; list-style: none; cursor: pointer; }
+.nsheet summary::-webkit-details-marker { display: none; }
+.nsheet summary svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
+.nsheet details[open] summary svg { transform: rotate(180deg); }
+.nsg { padding-bottom: 12px; }
+.nsg p { font-size: 13px; letter-spacing: 0.02em; text-transform: uppercase; color: #5f5f5f; padding: 4px 0 6px; }
+.nsg ul { list-style: none; margin: 0; padding: 0; }
+.nsg a, .nsfoot { display: flex; align-items: center; min-height: 44px; font-size: 17px; text-decoration: none; color: #000; }
+.nsfoot { font-weight: 600; margin-bottom: 12px; }
+.nslink { display: flex; align-items: center; min-height: 60px; font-size: 20px; font-weight: 500; text-decoration: none; color: #000; border-bottom: 1px solid #e3e3e3; }
 .ncta { display: inline-flex; align-items: center; min-height: 40px; padding: 0 30px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; white-space: nowrap; transition: background 0.15s; }
 .ncta:hover { background: #3a2c26; }
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; font: 500 16px/1 var(--text); border: 1px solid currentColor; background: none; color: inherit; text-decoration: none; transition: background 0.12s, color 0.12s; }
@@ -95,6 +120,8 @@ p { margin: 0; }
 /* Light hero: centred headline in a light geometric sans, then the product carousel.
    The glow behind the carousel takes its colours from the slide in the centre. */
 .lhero { position: relative; background: #fff; color: var(--ink); overflow: hidden; }
+/* Fade the carousel glow into white at the bottom so the next band starts without a seam. */
+.lhero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); pointer-events: none; z-index: 1; }
 .lcopy { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; padding: clamp(36px, 6vw, 84px) max(5vw, 16px) 0; }
 .lcopy h1 { font: 400 clamp(44px, 8.4vw, 136px)/1.04 var(--font-hero), system-ui, sans-serif; font-stretch: normal; letter-spacing: -0.035em; max-width: 14ch; }
 .lcopy p { margin-top: clamp(18px, 2vw, 28px); font: 400 clamp(17px, 1.5vw, 22px)/1.45 var(--font-hero), system-ui, sans-serif; max-width: 56ch; text-wrap: balance; }
@@ -166,8 +193,18 @@ p { margin: 0; }
 .lctas .pill { margin-top: 0; }
 .pill.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .pill.ghost:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.solimg { position: relative; z-index: 1; width: min(1120px, 88vw); margin: 0 auto; border: 6px solid #fff; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px rgba(11, 5, 3, 0.18); }
+.solimg { position: relative; z-index: 3; width: min(1120px, 88vw); margin: 0 auto; border: 6px solid #fff; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px rgba(11, 5, 3, 0.18); }
 .solimg img { display: block; width: 100%; height: auto; }
+.solimg.bare { width: min(900px, 84vw); border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.solwords { position: absolute; inset: 0; margin: 0; pointer-events: none; font: 600 7.4cqw/1.04 var(--font-dm), Arial, sans-serif; letter-spacing: -0.03em; color: #000; }
+.solwords span { position: absolute; white-space: nowrap; }
+.solwords span:first-child { top: 2%; left: 0; }
+.solwords span:last-child { right: 0; bottom: 2%; text-align: right; }
+/* Company sites ribbon: sized from the viewport only (no px cap), so zooming the browser in or out keeps
+   the same shape on screen; the overlay words scale with the image via container units. */
+.solimg.bare.fade { width: 56vw; container-type: inline-size; }
+.solimg.fade img { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.solimg.bare img { filter: drop-shadow(0 28px 36px rgba(11, 5, 3, 0.2)); }
 .sol { background: #fff; font-family: var(--font-hero), "Helvetica Neue", Helvetica, Arial, sans-serif; }
 .sol h2 { font: 700 clamp(28px, 3vw, 44px)/1.1 var(--font-hero), sans-serif; font-stretch: normal; letter-spacing: -0.02em; }
 .sfacts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -182,6 +219,59 @@ p { margin: 0; }
 .sinc li svg { width: 22px; height: 22px; color: var(--pri); margin-top: 1px; }
 .scta { margin-top: clamp(56px, 7vw, 104px); display: grid; justify-items: center; text-align: center; gap: 12px; padding-bottom: clamp(24px, 3vw, 48px); }
 .scta p { font-size: 18px; color: #5f5f5f; }
+.scta .lpbtns { margin-top: 16px; }
+
+/* Landing-pages hero: DM Sans headline, orange offer card (image rises out of its right side), two buttons */
+.lph { position: relative; z-index: 2; display: grid; justify-items: center; text-align: center; padding: clamp(28px, 4vw, 56px) max(5vw, 16px) 0; font-family: var(--font-dm), Arial, sans-serif; }
+.lph h1 { font: 500 clamp(36px, 4.45vw, 64px)/1.14 var(--font-dm), Arial, sans-serif; font-stretch: normal; letter-spacing: -0.02em; color: #000; max-width: 17em; text-wrap: balance; }
+.lpcard { position: relative; font-family: var(--font-dm), Arial, sans-serif; font-weight: 600; width: min(672px, 100%); margin-top: clamp(40px, 4.5vw, 60px); padding: 30px clamp(20px, 3.4vw, 32px) 24px; border-radius: 24px; text-align: left; color: #2b0f00; background: #ffb27a url("/landing-all/flame-card.jpg") center / cover no-repeat; box-shadow: 0 30px 60px -20px rgba(255, 90, 0, 0.28), 0 12px 24px -12px rgba(11, 5, 3, 0.12); }
+.lpcard.has-img { margin-top: clamp(64px, 6vw, 88px); }
+.lpc-top { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 28px); max-width: 420px; padding-bottom: 22px; border-bottom: 1px solid rgba(43, 15, 0, 0.18); }
+.lpc-big { flex: none; font: 600 clamp(52px, 5.6vw, 72px)/0.9 var(--font-dm), Arial, sans-serif; letter-spacing: -0.03em; white-space: nowrap; }
+.lpc-was { font: 600 clamp(20px, 2vw, 26px)/1 var(--font-dm), Arial, sans-serif; color: rgba(43, 15, 0, 0.5); text-decoration-thickness: 2px; }
+.lpc-top p { font-size: clamp(17px, 1.5vw, 20px); font-weight: 600; line-height: 1.5; max-width: 15em; }
+.lpcard ul { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; max-width: 420px; font-size: 13px; font-weight: 600; }
+.lpcard li { display: flex; align-items: center; gap: 8px; }
+.lpc-tick { flex: none; width: 17px; height: 17px; background: currentColor; -webkit-mask: url("/landing-all/check.png") center / contain no-repeat; mask: url("/landing-all/check.png") center / contain no-repeat; }
+.lpc-img { position: absolute; right: 0; bottom: 0; width: auto; height: 134%; max-width: 50%; object-fit: contain; object-position: right bottom; border-bottom-right-radius: 24px; pointer-events: none; filter: drop-shadow(0 10px 18px rgba(80, 25, 0, 0.18)); }
+.lpbtns { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-top: 40px; }
+/* Buttons: 52px tall, 10px corners. Dark one is black fading to a dark ember at the bottom with a pastel-orange
+   arrow tile; light one is white fading to a faint cream, thin black outline. */
+.lpb { display: inline-flex; align-items: center; gap: 18px; height: 52px; padding: 0 24px; border-radius: 10px; font: 500 18px/1 var(--font-dm), Arial, sans-serif; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; transition: transform 0.15s, box-shadow 0.15s, filter 0.15s; }
+.lpb.dark { padding: 0 7px 0 24px; color: #fff; background: linear-gradient(180deg, #000 0%, #030201 25%, #0d0703 50%, #22120a 75%, #452716 100%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.9); }
+.lpb.dark:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.lpb-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 6px; background: #ffbb8a; }
+.lpb-ic svg { width: 20px; height: 20px; fill: none; stroke: #000; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s; }
+.lpb.dark:hover .lpb-ic svg { transform: translate(1px, -1px); }
+.lpb.light { color: #000; background: linear-gradient(180deg, #fff 0%, #fff 45%, #fff6ec 100%); box-shadow: inset 0 0 0 1px #000; }
+.lpb.light:hover { background: linear-gradient(180deg, #fff 0%, #fff8f1 45%, #ffedde 100%); }
+
+/* Flame arcs band under the home hero. Keeps the image's 1822:863 shape so the arcs never crop. */
+.arcs { position: relative; display: grid; place-items: center; aspect-ratio: 1822 / 863; background: #fff url("/landing-all/flame-arcs.jpg") center / 100% 100% no-repeat; }
+.arcs .wrap { width: 100%; padding: 0 max(5vw, 16px); text-align: center; }
+
+/* Glass pricing hero (company sites): orange glass ribbon sweeps across the whole section, frosted cards sit on top */
+.gtop { overflow: hidden; }
+.gph { position: relative; isolation: isolate; display: grid; justify-items: center; text-align: center; padding: clamp(40px, 5vw, 80px) max(4vw, 16px) clamp(56px, 6vw, 96px); font-family: var(--font-dm), Arial, sans-serif; }
+.gph-art { position: absolute; z-index: -1; left: -14vw; top: clamp(120px, 12vw, 220px); width: 128vw; height: auto; max-width: none; pointer-events: none; }
+.gph-label { font: 600 14px/1 var(--font-dm), Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; color: #b33c00; }
+.gph h1 { margin-top: 22px; font: 500 clamp(40px, 4.6vw, 72px)/1.12 var(--font-dm), Arial, sans-serif; font-stretch: normal; letter-spacing: -0.025em; color: #000; max-width: 15em; text-wrap: balance; }
+.gph-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 452px)); gap: 20px; justify-content: center; align-items: start; margin-top: clamp(48px, 5vw, 72px); width: 100%; text-align: left; }
+.gcard { position: relative; display: flex; flex-direction: column; padding: 12px; border-radius: 22px; background: rgba(255, 255, 255, 0.42); border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: 0 1px 0 rgba(11, 5, 3, 0.04), 0 30px 60px -30px rgba(80, 25, 0, 0.25); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); }
+.gcard.has-tab { border-top-left-radius: 0; }
+.gcard-tab { position: absolute; left: 24px; bottom: 100%; padding: 9px 16px 8px; border-radius: 6px 6px 0 0; background: #ffbb8a; font: 500 14px/1 var(--font-dm), Arial, sans-serif; color: #2b0f00; }
+.gcard.has-tab .gcard-tab { left: -1px; }
+.gcard-in { display: grid; gap: 14px; padding: 26px 24px 28px; border-radius: 14px; background: rgba(255, 255, 255, 0.88); min-height: 266px; align-content: start; }
+.gcard-kicker { font-size: 16px; color: #3a3a3a; text-transform: none; }
+.gcard-big { display: flex; align-items: baseline; gap: 12px; margin-top: 6px; font: 600 clamp(56px, 5.6vw, 84px)/1 var(--font-dm), Arial, sans-serif; letter-spacing: -0.035em; color: #2b0f00; }
+.gcard-big small { font: 600 22px/1 var(--font-dm), Arial, sans-serif; letter-spacing: -0.01em; color: rgba(43, 15, 0, 0.55); }
+.gcard-title { font: 500 clamp(26px, 2.3vw, 34px)/1.15 var(--font-dm), Arial, sans-serif; font-stretch: normal; letter-spacing: -0.015em; color: #2b0f00; }
+.gcard-text { font-size: 17px; line-height: 1.55; color: #1c1c1c; max-width: 26em; }
+.gcard-big + .gcard-text { margin-top: 18px; }
+.gcard ul { list-style: none; margin: 0; padding: 26px 14px 8px; display: grid; gap: 16px; font-size: 16px; color: #1c1c1c; }
+.gcard li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: start; line-height: 1.4; }
+.gcard li svg { width: 20px; height: 20px; color: #2b0f00; margin-top: 1px; }
+.gcard-cta { padding: 18px 14px 12px; }
 
 /* Products */
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); margin-top: 24px; }
@@ -258,7 +348,9 @@ p { margin: 0; }
 @keyframes spi { from { opacity: 0; transform: scale(0.96) translateY(-8px); } }
 
 @media (max-width: 900px) {
-  .hnav .nl, .hnav .nr .nsep, .mega { display: none; }
+  .hnav .nl, .hnav .nr .nsep, .hnav .nr [role="search"], .mega { display: none; }
+  .nburger { display: block; }
+  .hnav .nr { gap: 6px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tile:nth-child(2) { border-right: 0; }
   .tile { border-bottom: 1px solid var(--line); }
@@ -273,11 +365,20 @@ p { margin: 0; }
   .foot { height: auto; min-height: 640px; padding-bottom: clamp(240px, 40vw, 340px); }
 }
 @media (max-width: 600px) {
+  .hnav { gap: 8px; padding: 0 12px; }
+  .hnav .logo img, .nstop .logo img { height: 26px; }
+  .nstop { margin: 0 -8px 12px; }
+  .ncta { min-height: 38px; padding: 0 16px; font-size: 15px; }
   .stage { width: 88vw; }
   .slide { border-width: 4px; border-radius: 12px; }
   .word { flex-wrap: wrap; font-size: clamp(64px, 22vw, 140px); }
   .bios li { grid-template-columns: minmax(0, 1fr); }
   .sinc ul { grid-template-columns: minmax(0, 1fr); }
+  .solimg.bare.fade { width: 92vw; }
+  .gph-cards { grid-template-columns: minmax(0, 1fr); gap: 52px; }
+  .gph-art { top: 200px; width: 220vw; left: -60vw; }
+  .lpc-top { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .lpc-img { display: none; }
   .accb ul { grid-template-columns: minmax(0, 1fr); }
   .tiles { grid-template-columns: minmax(0, 1fr); }
   .tile { border-right: 0; }
@@ -285,6 +386,10 @@ p { margin: 0; }
   .sp { padding: 10px; }
   .spi input { font-size: 18px; }
   .spf { display: none; }
+}
+@media (max-width: 360px) {
+  .hnav .logo img, .nstop .logo img { height: 22px; }
+  .ncta { padding: 0 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
