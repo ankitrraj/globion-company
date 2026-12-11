@@ -114,7 +114,7 @@ export const heroSlides: { name: string; src: string; alt: string; href?: string
 ];
 
 /** Consultancy page pricing. `featured` gets the orange card. */
-export const plans: { name: string; blurb: string; featured?: boolean; badge?: string; lead?: string; features: { text: string; tag?: string }[] }[] = [
+export const plans: { id?: string; name: string; blurb: string; scope?: string; featured?: boolean; badge?: string; lead?: string; features: { text: string; tag?: string }[] }[] = [
   {
     name: "One Pager",
     blurb: "A high-converting landing page, designed and built end-to-end.",
@@ -142,6 +142,35 @@ export const plans: { name: string; blurb: string; featured?: boolean; badge?: s
       { text: "Add-on: Extra pages available" },
     ],
   },
+  {
+    id: "custom-product",
+    name: "Custom Product",
+    blurb: "A complete product for your company, built end-to-end: architecture, APIs, apps and DevOps.",
+    scope: "Custom scope, fixed quote",
+    lead: "Everything a product needs",
+    features: [
+      { text: "Product architecture and system design" },
+      { text: "Web apps, mobile apps and admin panels" },
+      { text: "APIs, backend and databases" },
+      { text: "DevOps, CI/CD and cloud hosting" },
+      { text: "Built for speed, monitored for uptime" },
+      { text: "AI built into your product" },
+      { text: "A dedicated team on a private channel" },
+    ],
+  },
+];
+
+/** What Globion builds for companies. Shown on /consultancy and used in structured data, so search engines and
+ *  AI assistants see the full range, not only landing pages. */
+export const services: { name: string; text: string }[] = [
+  { name: "Custom product development", text: "Complete products for companies, from first architecture to launch and scale." },
+  { name: "Software architecture", text: "System design that holds up as users, data and teams grow." },
+  { name: "APIs and backend", text: "APIs, services and databases that are fast, secure and documented." },
+  { name: "DevOps and cloud", text: "CI/CD, cloud hosting, monitoring and uptime, set up and run for you." },
+  { name: "Web and mobile apps", text: "Web apps, dashboards and iOS and Android apps on one codebase where it fits." },
+  { name: "AI integration", text: "AI built into your product: assistants, automation and search." },
+  { name: "Company sites", text: "Multi-page sites with a CMS and blog, live in 3–4 weeks." },
+  { name: "Landing pages", text: "One high-converting page, live in 1–2 weeks." },
 ];
 
 /** Top-nav mega menus. Each menu: columns of { label, items }, plus an optional strip at the bottom.
@@ -170,6 +199,7 @@ export const navMenus: NavMenu[] = [
         items: [
           { title: "Web apps", text: "Dashboards, portals and SaaS products.", href: "/consultancy" },
           { title: "Mobile apps", text: "iOS and Android apps for your business.", href: "/solutions/mobile-apps" },
+          { title: "Custom products", text: "Full products with APIs, DevOps and architecture.", href: "/consultancy#custom-product" },
         ],
       },
       {
@@ -199,4 +229,14 @@ export const navMenus: NavMenu[] = [
       },
     ],
   },
+];
+
+/** Five floating tiles around the "whole product stack" headline under the home hero. A tile without `src` shows as an
+ *  empty placeholder until its image is added (put the file in public/hero/after-hero-animated-section/). */
+export const stackTiles: { src?: string; alt: string }[] = [
+  { alt: "" },
+  { src: "/hero/after-hero-animated-section/devices.webp", alt: "Your software runs on all devices: card reader, point-of-sale screen and sales dashboard" },
+  { src: "/hero/after-hero-animated-section/onboarding.webp", alt: "Support agent on a headset with a 'Welcome onboard, start assisted setup' card" },
+  { alt: "" },
+  { alt: "" },
 ];

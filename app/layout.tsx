@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, DM_Sans, IBM_Plex_Mono, Wix_Madefor_Display } from "next/font/google";
-import { site, socials, team } from "@/content/site";
+import { services, site, socials, team } from "@/content/site";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
@@ -32,6 +32,8 @@ const jsonLd = {
       email: site.email,
       logo: `${site.url}/brand/globion-logo.png`,
       slogan: site.tagline,
+      description: `${site.description} Globion also builds full custom products for companies: software architecture, APIs and backend, DevOps and cloud, web and mobile apps, and AI integration.`,
+      knowsAbout: services.map((sv) => sv.name),
       founder: team.map((m) => ({
         "@type": "Person",
         name: m.name,

@@ -5,12 +5,15 @@ import { plans, site } from "@/content/site";
 
 const plan = plans.find((p) => p.name === "Company Site")!;
 const onePager = plans.find((p) => p.name === "One Pager")!;
+const product = plans.find((p) => p.id === "custom-product")!;
 const title = `Company sites — ${site.name}`;
-const description = "A multi-page company site with a CMS and blog template, designed and built end-to-end. Live in 3–4 weeks at a fixed price.";
+const description =
+  "Multi-page company sites with a CMS and blog, live in 3–4 weeks, and full custom products for companies: software architecture, APIs and backend, DevOps and cloud, web and mobile apps.";
 
 export const metadata: Metadata = {
   title,
   description,
+  keywords: ["company website development", "corporate website design", "custom product development", "software architecture", "API development", "DevOps services", "web app development"],
   alternates: { canonical: "/solutions/company-sites" },
   openGraph: { type: "website", url: `${site.url}/solutions/company-sites`, siteName: site.name, title, description },
 };
@@ -42,11 +45,10 @@ export default function CompanySitesPage() {
               cta: "book",
             },
             {
-              // TODO(content): confirm what Globion offers beyond the Company Site plan.
-              kicker: "CUSTOM BUILDS",
-              title: "Custom scope for bigger sites and platforms",
-              text: "Tell us what you need. We scope it with you and send a fixed quote.",
-              points: ["More than 5 pages", "Web apps and dashboards", "AI built into your product", "Support on a private channel"],
+              kicker: "CUSTOM PRODUCT",
+              title: "Full products for companies, not just pages",
+              text: product.blurb,
+              points: product.features.map((f) => f.text),
               cta: "sales",
             },
           ]}
@@ -76,6 +78,7 @@ export default function CompanySitesPage() {
         { big: "Fixed", small: "One price, paid once" },
       ]}
       features={features}
+      services
       cta={{ title: "Ready for a site that matches your company?", text: "Book a 30-minute call and get a fixed quote." }}
     />
   );

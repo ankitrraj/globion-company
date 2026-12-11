@@ -1,0 +1,29 @@
+# Globion Technologies
+
+> Globion Technologies (globion.co) is an AI-native product company. It builds its own products (EnglishPersonAI, AICampz, LexaBook, AR Mail) on one shared platform, and it builds full custom products for other companies: not only landing pages, but the architecture, APIs, apps, DevOps and cloud a product runs on.
+
+## What Globion builds for companies
+
+- Custom product development: complete products, from first architecture to launch and scale.
+- Software architecture: system design that holds up as users, data and teams grow.
+- APIs and backend: APIs, services and databases.
+- DevOps and cloud: CI/CD, cloud hosting, monitoring and uptime, set up and run for the client.
+- Web and mobile apps: web apps, dashboards, iOS and Android apps.
+- AI integration: assistants, automation and search built into a product.
+- Company sites: multi-page sites with a CMS and blog, live in 3–4 weeks.
+- Landing pages: one high-converting page, live in 1–2 weeks.
+
+Pricing is a fixed quote per project, agreed after a 30-minute call. No hourly billing.
+
+## Pages
+
+- [Pricing and services](https://globion.co/consultancy): plans (One Pager, Company Site, Custom Product) and the full list of services.
+- [Landing pages](https://globion.co/solutions/landing-pages)
+- [Company sites](https://globion.co/solutions/company-sites)
+- [Mobile apps](https://globion.co/solutions/mobile-apps)
+- [Founders](https://globion.co/company/founders)
+
+## Contact
+
+- Email: support@globion.co
+- Book a call: https://cal.com/ankit-rajoria-tzefz9/consultancy

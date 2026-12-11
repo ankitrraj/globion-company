@@ -4,6 +4,7 @@ import { FooterNav } from "@/components/layout/FooterNav";
 import { Footer } from "@/components/layout/Footer";
 import { BookCall } from "@/components/ui/BookCall";
 import { OfferHero, type OfferHeroProps } from "@/components/sections/OfferHero";
+import { Services } from "@/components/sections/Services";
 
 export type SolutionPageProps = {
   hero: OfferHeroProps;
@@ -17,6 +18,8 @@ export type SolutionPageProps = {
   facts: { big: string; small: string }[];
   features: string[];
   cta: { title: string; text: string };
+  /** Show the "What we build for companies" service list before the closing call. */
+  services?: boolean;
 };
 
 function Check() {
@@ -29,7 +32,7 @@ function Check() {
 }
 
 /** Layout shared by every /solutions/* page: offer hero, glowing showcase image, facts strip, what-you-get list, closing call. */
-export function SolutionPage({ hero, top, image, glow, facts, features, cta }: SolutionPageProps) {
+export function SolutionPage({ hero, top, image, glow, facts, features, cta, services }: SolutionPageProps) {
   if (top) {
     return (
       <>
@@ -37,7 +40,7 @@ export function SolutionPage({ hero, top, image, glow, facts, features, cta }: S
           <div className="hero"><Nav /></div>
           {top}
         </header>
-        <Lower facts={facts} features={features} cta={cta} plan={hero.plan} />
+        <Lower facts={facts} features={features} cta={cta} plan={hero.plan} services={services} />
       </>
     );
   }
@@ -62,12 +65,12 @@ export function SolutionPage({ hero, top, image, glow, facts, features, cta }: S
         </div>
       </header>
 
-      <Lower facts={facts} features={features} cta={cta} plan={hero.plan} />
+      <Lower facts={facts} features={features} cta={cta} plan={hero.plan} services={services} />
     </>
   );
 }
 
-function Lower({ facts, features, cta, plan }: Pick<SolutionPageProps, "facts" | "features" | "cta"> & { plan?: string }) {
+function Lower({ facts, features, cta, plan, services }: Pick<SolutionPageProps, "facts" | "features" | "cta" | "services"> & { plan?: string }) {
   return (
     <>
       <main className="band sol">
@@ -89,6 +92,8 @@ function Lower({ facts, features, cta, plan }: Pick<SolutionPageProps, "facts" |
               ))}
             </ul>
           </section>
+
+          {services && <Services />}
 
           <section className="scta">
             <h2>{cta.title}</h2>
