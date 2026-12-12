@@ -233,10 +233,10 @@ export const navMenus: NavMenu[] = [
 
 /** Five floating tiles around the "whole product stack" headline under the home hero. A tile without `src` shows as an
  *  empty placeholder until its image is added (put the file in public/hero/after-hero-animated-section/). */
-export const stackTiles: { src?: string; alt: string }[] = [
-  { alt: "" },
+export const stackTiles: { src?: string; alt: string; wide?: boolean; ratio?: number }[] = [
+  { src: "/hero/after-hero-animated-section/dashboard.webp", alt: "Dashboard card: Products That Scale, 2,847, up 2.5% vs. last week", wide: true },
   { src: "/hero/after-hero-animated-section/devices.webp", alt: "Your software runs on all devices: card reader, point-of-sale screen and sales dashboard" },
   { src: "/hero/after-hero-animated-section/onboarding.webp", alt: "Support agent on a headset with a 'Welcome onboard, start assisted setup' card" },
-  { alt: "" },
-  { alt: "" },
-];
+  { src: "/hero/after-hero-animated-section/global.webp", alt: "Grid of country flags: products built for users worldwide", wide: true },
+  { src: "/hero/after-hero-animated-section/analysis.webp", alt: "Globion logo over an illustrated domed rotunda under a blue sky", wide: true, ratio: 672 / 387 },
+]

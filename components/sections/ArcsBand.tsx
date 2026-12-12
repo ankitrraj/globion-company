@@ -65,10 +65,10 @@ export function ArcsBand() {
             return (
               <li
                 key={i}
-                className={t.src ? "stk-t" : "stk-t empty"}
-                style={{ "--a": `${l.a}deg`, "--tilt": `${l.tilt}deg`, "--sx": `${l.sx}vw`, zIndex: i + 1 } as React.CSSProperties}
+                className={`stk-t${t.src ? "" : " empty"}${t.wide ? " wide" : ""}`}
+                style={{ ...(t.ratio ? { aspectRatio: t.ratio } : {}), "--a": `${l.a}deg`, "--tilt": `${l.tilt}deg`, "--sx": `${l.sx}vw`, zIndex: i + 1 } as React.CSSProperties}
               >
-                {t.src ? <Image src={t.src} alt={t.alt} width={640} height={640} sizes="(max-width: 700px) 30vw, 13vw" /> : <span aria-hidden="true" />}
+                {t.src ? <Image src={t.src} alt={t.alt} width={640} height={Math.round(640 / (t.ratio ?? (t.wide ? 1458 / 1079 : 1)))} sizes="(max-width: 700px) 30vw, 13vw" /> : <span aria-hidden="true" />}
               </li>
             );
           })}
